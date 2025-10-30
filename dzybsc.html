@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子印章生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+        <h1>电子印章生成器</h1>
+        
+    </div>
+        <div class="main-content">
+            <div class="control-panel">
+                <h2>印章设置</h2>
+                
+                <div class="form-group">
+                    <label for="stampText">印文内容：</label>
+                    <input type="text" id="stampText" placeholder="请输入印文" >
+                </div>
+                
+                <div class="form-group">
+                    <label for="stampName">章名：</label>
+                    <input type="text" id="stampName" placeholder="请输入章名" maxlength="6" oninput="this.value = this.value.substring(0, 6)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="stampNumber">编码：</label>
+                    <input type="text" id="stampNumber" placeholder="请输入编码" inputmode="numeric" pattern="[0-9]*" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                
+                <div class="form-group">
+                    <label>中心标志：</label>
+                    <div class="logo-options">
+                        <label>
+                            <input type="radio" name="logoType" value="none"> 无
+                        </label>
+                        <label>
+                            <input type="radio" name="logoType" value="star" checked> 五角星
+                        </label>
+                    </div>
+                </div>
+                
+
+                
+                <div class="form-row">
+                    <div class="form-group inline">
+                        <label for="textColor">文字颜色：</label>
+                        <input type="color" id="textColor" value="#ff0000">
+                    </div>
+                    <div class="form-group inline">
+                        <label for="stampColor">印章颜色：</label>
+                        <input type="color" id="stampColor" value="#ff0000">
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="generate-button">生成印章</button>
+                <div class="form-group">
+                    <label for="fileFormat">下载格式：</label>
+                    <select id="fileFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpg" selected>JPG</option>
+                    </select>
+                </div>
+                <button id="downloadBtn" class="download-button">下载印章</button>
+            </div>
+            
+            <div class="preview-panel">
+                <h2>印章预览</h2>
+                <div class="preview-container">
+                    <canvas id="stampCanvas"></canvas>
+                </div>
+                <div style="text-align: center; margin-top: 15px; font-size: 18px; color: #333; font-weight: bold;">
+                    此生成器由虚拟长征联盟制作<br>
+                    总部群号663886260
+                </div>
+                <div class="disclaimer">
+                    印章仅供娱乐，禁止商业行为
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+
+</body>
+</html>
